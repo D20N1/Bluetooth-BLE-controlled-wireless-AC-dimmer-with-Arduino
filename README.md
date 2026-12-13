@@ -1,21 +1,16 @@
 # Bluetooth BLE Controlled AC Dimmer (Arduino)
 
-Wireless dimmer for a mains (AC) lamp, controlled from a phone over Bluetooth Low Energy.
+Arduino sketch for a wireless AC lamp dimmer. The brightness value arrives over a serial link from a Bluetooth BLE module.
 
 ## How it works
 
-- A BLE serial module receives a brightness value from the phone and passes it to the Arduino over a serial link (`SoftwareSerial`, pins 10/11, 9600 baud).
-- The Arduino drives a zero-cross AC dimmer module with phase control (`RBDdimmer` library, output on pin 5).
-- Values **10–90** set the brightness in percent. If the lamp is off, it turns on at that level.
+- Reads a number from `SoftwareSerial` (RX pin 11, TX pin 10, 9600 baud).
+- Values **10–90** set the dimmer power in percent. If the lamp is off, it turns on at that level.
 - Values **0–9** turn the lamp off.
+- At startup the lamp turns on at 90%.
+- The dimmer output is on pin 5, driven by the `RBDdimmer` library.
 
-## Hardware
-
-- Arduino (Uno / Nano)
-- BLE serial module (HM-10 or similar)
-- Zero-cross AC dimmer module (RobotDyn or compatible)
-
-> ⚠️ The dimmer module switches mains voltage. Build and test it only with proper insulation and safety precautions.
+> ⚠️ This project switches mains voltage. Build and test it only with proper insulation and safety precautions.
 
 ## Library
 
